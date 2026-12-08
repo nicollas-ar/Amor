@@ -232,6 +232,15 @@
     .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; }
     .gallery figcaption { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
 
+    /* ---------- Buquê ---------- */
+    #bouquet { width: 100%; max-width: 340px; display: block; margin: 0 auto; overflow: visible; }
+    .bloom { transform-box: fill-box; transform-origin: center; animation: bloom 0.8s cubic-bezier(.3, 1.5, .5, 1) both; }
+    @keyframes bloom { from { transform: scale(0) rotate(-40deg); opacity: 0; } to { transform: none; opacity: 1; } }
+    .stem { fill: none; stroke: #5d9b62; stroke-width: 3.5; stroke-linecap: round; animation: draw 0.6s ease-out both; }
+    @keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+    .flower-msg { min-height: 3.6em; font-family: var(--serif); font-size: 1.08rem; margin: 14px 0 6px; }
+    .flower-msg b { color: var(--rose); }
+
     /* ---------- Carta final ---------- */
     .last { padding-bottom: 90px; }
     .envelope {
@@ -263,9 +272,9 @@
 <body class="locked">
 
   <!-- Capa -->
-  <div id="cover" role="button" tabindex="0" aria-label="Abrir">
+  <div id="cover" role="button" tabindex="0" aria-label="Abrir o nosso cantinho">
     <div class="seal">🌹</div>
-    <h1>Pra Thay</h1>
+    <h1>Pro meu amor</h1>
     <p>toque pra abrir</p>
   </div>
 
@@ -333,20 +342,20 @@
   <!-- Linha do tempo -->
   <section>
     <h2>A nossa história</h2>
-    <p class="lead">Do carregador quebrado até aqui.</p>
+    <p class="lead">De um carregador solar até aqui.</p>
     <div class="timeline">
       <div class="moment" data-icon="🔌">
         <div class="card">
           <div class="when">1º de outubro de 2025</div>
-          <h3>O carregador</h3>
-          <p>Você me entregou um carregador pra eu soldar. Eu devolvi perguntando se tinha carregado pelo menos 1%. Mal sabia eu que ia passar o resto do ano ouvindo "meu celular tá 2%".</p>
+          <h3>O carregador solar</h3>
+          <p>Você me entregou o carregador de energia solar do seu projeto da escola pra eu soldar. Eu devolvi perguntando se tinha carregado pelo menos 1% em algum celular. Mal sabia eu que ia passar o resto do ano ouvindo "meu celular tá 2%".</p>
         </div>
       </div>
       <div class="moment" data-icon="✉️">
         <div class="card">
           <div class="when">20 de dezembro de 2025</div>
-          <h3>A primeira cartinha</h3>
-          <p>Te dei uma carta com desenhos, inclusive um de você. Você disse que ia guardar com todo o seu coração.</p>
+          <h3>A sua formatura</h3>
+          <p>Te dei uma carta de parabéns pela sua formatura, com um desenho realista seu que eu mesmo fiz. Você disse que ia guardar com todo o seu coração.</p>
         </div>
       </div>
       <div class="moment" data-icon="⛪">
@@ -380,8 +389,8 @@
       <div class="moment" data-icon="📿">
         <div class="card">
           <div class="when">27 de fevereiro de 2026</div>
-          <h3>Nosso primeiro terço juntos</h3>
-          <p>O primeiro de muitos. Com você, até rezar ficou diferente.</p>
+          <h3>Nosso primeiro terço como namorados</h3>
+          <p>A gente já rezava junto antes. Mas esse foi o primeiro como namorados, e foi diferente.</p>
         </div>
       </div>
       <div class="moment" data-icon="💌">
@@ -436,9 +445,10 @@
     <div class="jokes">
       <div class="joke"><q>Eu amo mais.</q><p>"Não, EU amo mais." 136 rodadas e nenhum vencedor.</p></div>
       <div class="joke"><q>Tô descendooo</q><p>A frase mais importante do nosso prédio.</p></div>
-      <div class="joke"><q>2%</q><p>A bateria oficial do seu celular. E fui eu que consertei o seu carregador.</p></div>
+      <div class="joke"><q>2%</q><p>A bateria oficial do seu celular. Logo você, que tem até um carregador solar.</p></div>
       <div class="joke"><q>Vc tá diferente, q eu sei</q><p>Não dá pra esconder nada de você. Nunca deu.</p></div>
-      <div class="joke"><q>A gente foi comprar pão e chegou com um gato em casa</q><p>E eu, que tinha medo de gato, hoje chamo as suas gatas de "minhas gatinhas".</p></div>
+      <div class="joke"><q>Fomos comprar pão e voltamos com um gato</q><p>A melhor história que você já me contou da sua família.</p></div>
+      <div class="joke"><q>Minhas gatinhas</q><p>Eu, que dizia que ia morrer de medo se tivesse gato, chamo as suas gatas assim toda vez que você me manda foto delas.</p></div>
       <div class="joke"><q>Gatos e sua elasticidade</q><p>Análise científica feita por mim, à meia-noite.</p></div>
       <div class="joke"><q>Oxi</q><p>Você disse "oxi" 264 vezes. Eu, só 21. Estou aprendendo.</p></div>
       <div class="joke"><q>700 reais na floricultura não dá</q><p>Regra número 1 do namoro, estabelecida no primeiro dia.</p></div>
@@ -451,7 +461,8 @@
     <p class="lead">Eu presto atenção, viu?</p>
     <div class="chips">
       <span class="chip">🐱 Suas gatas</span>
-      <span class="chip">🌹 Santa Teresinha</span>
+      <span class="chip">🌹 Rosas, tulipas e lírios, nessa ordem</span>
+      <span class="chip">✨ Santa Teresinha</span>
       <span class="chip">💙 Nossa Senhora de Fátima</span>
       <span class="chip">⛪ Servir no altar</span>
       <span class="chip">🍣 Sashimi, uramaki e gyoza</span>
@@ -459,11 +470,8 @@
       <span class="chip">🧸 O brinquedo do Mc</span>
       <span class="chip">🎨 Pintar</span>
       <span class="chip">🎤 Bruno Mars</span>
-      <span class="chip">🎸 Arctic Monkeys</span>
       <span class="chip">🍀 Anavitória</span>
-      <span class="chip">🎶 "Jardim" e "Perfume", da Fraternidade</span>
       <span class="chip">🥁 Shimanchu nu Takara</span>
-      <span class="chip">🇬🇧 Aula de inglês</span>
       <span class="chip">🎮 Roblox e Minecraft</span>
       <span class="chip">🎀 Hello Kitty</span>
     </div>
@@ -485,17 +493,17 @@
       <div class="song" id="song2">
         <div class="disc"></div>
         <div>
-          <h3>Dandelions</h3>
-          <p>A minha favorita. Você já sabia antes de eu falar.</p>
-          <a href="https://www.youtube.com/results?search_query=Dandelions+Ruth+B" target="_blank" rel="noopener">ouvir ▶</a>
+          <h3>Just the Way You Are</h3>
+          <p>A sua favorita de todas, do Bruno Mars. E é exatamente o que eu penso de você.</p>
+          <a href="https://www.youtube.com/results?search_query=Just+the+Way+You+Are+Bruno+Mars" target="_blank" rel="noopener">ouvir ▶</a>
         </div>
       </div>
       <div class="song" id="song3">
         <div class="disc"></div>
         <div>
-          <h3>Just the Way You Are</h3>
-          <p>A primeira da sua lista. E é exatamente o que eu penso de você.</p>
-          <a href="https://www.youtube.com/results?search_query=Just+the+Way+You+Are+Bruno+Mars" target="_blank" rel="noopener">ouvir ▶</a>
+          <h3>Dandelions</h3>
+          <p>A minha favorita. Você já sabia antes de eu falar.</p>
+          <a href="https://www.youtube.com/results?search_query=Dandelions+Ruth+B" target="_blank" rel="noopener">ouvir ▶</a>
         </div>
       </div>
     </div>
@@ -527,8 +535,8 @@
         <div class="progress" id="who-progress"></div>
         <div class="quote-box" id="who-quote"></div>
         <div class="who">
-          <button data-ans="ELA">Eu (Thay)</button>
-          <button data-ans="ELE">Ele (Nicollas)</button>
+          <button data-ans="ELA">Você</button>
+          <button data-ans="ELE">Eu (Nicollas)</button>
         </div>
         <p class="feedback" id="who-feedback"></p>
         <button class="btn" id="who-next" hidden>Próxima</button>
@@ -562,7 +570,30 @@
       <figure><img src="fotos/bolo.jpg" alt="No seu aniversário de 15 anos" loading="lazy" /><figcaption>Seus 15 anos</figcaption></figure>
       <figure><img src="fotos/espelho.jpg" alt="Selfie no espelho" loading="lazy" /><figcaption>No espelho</figcaption></figure>
       <figure><img src="fotos/selfie.jpg" alt="Nós dois sorrindo" loading="lazy" /><figcaption>Sorrindo à toa</figcaption></figure>
-      <figure><img src="fotos/voluntarios.jpg" alt="Nós dois de colete laranja" loading="lazy" /><figcaption>De colete laranja</figcaption></figure>
+      <figure><img src="fotos/voluntarios.jpg" alt="Nós dois de colete laranja, trabalhando na festa junina" loading="lazy" /><figcaption>Trabalhando na festa junina</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Buquê -->
+  <section id="flores">
+    <h2>Um buquê que não murcha</h2>
+    <p class="lead">Rosas, tulipas e lírios, nessa ordem. Lembra da primeira rosa que eu te dei, e de como você ficou triste quando ela murchou? Essa aqui não murcha. Monta ela flor por flor.</p>
+    <div class="card">
+      <svg id="bouquet" viewBox="0 36 300 318" role="img" aria-label="Buquê de rosas, tulipas e lírios">
+        <g id="stems"></g>
+        <g id="wrap">
+          <path d="M78 208 L222 208 L162 348 L138 348 Z" fill="#f6cfdc" stroke="#e7a9be" stroke-width="2" stroke-linejoin="round" />
+          <path d="M78 208 L150 238 L222 208 L162 348 L138 348 Z" fill="#fbe5ed" stroke="#e7a9be" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M126 292 Q150 304 174 292" fill="none" stroke="#d6597a" stroke-width="7" stroke-linecap="round" />
+          <ellipse cx="139" cy="297" rx="11" ry="6" fill="#d6597a" transform="rotate(-20 139 297)" />
+          <ellipse cx="161" cy="297" rx="11" ry="6" fill="#d6597a" transform="rotate(20 161 297)" />
+          <circle cx="150" cy="298" r="4.5" fill="#b8435f" />
+        </g>
+        <g id="heads"></g>
+      </svg>
+      <p class="progress" id="flower-count">0 de 12 flores</p>
+      <p class="flower-msg" id="flower-msg">Toque no botão pra colocar a primeira flor.</p>
+      <button class="btn" id="add-flower">Colocar uma rosa 🌹</button>
     </div>
   </section>
 
@@ -575,26 +606,19 @@
 
     <div id="letter">
       <div class="card">
-        <p>Thay,</p>
+        <p>Amor,</p>
         <p>Eu montei esse cantinho pra lembrar de tudo o que a gente já viveu. Mas ele também é pra te pedir desculpa. De verdade.</p>
         <p>Hoje eu te fiz chorar muito. E não foi a primeira vez.</p>
-        <p>Eu te cobrei de um jeito exagerado e injusto. Gritei, briguei e transformei coisa pequena em briga grande. Cobrei carinho e atenção como se fossem uma dívida, duvidei se você gosta de mim, me comparei e joguei esse peso em cima de você. Nada disso é amor. E eu vi você ficar mal por minha causa.</p>
+        <p>Eu te cobrei de um jeito exagerado e injusto. Gritei, briguei e transformei coisa pequena em briga grande. Cobrei de você coisas que você não me devia, do jeito errado e na hora errada. Nada disso é amor. E eu vi você ficar mal por minha causa.</p>
         <p>Não vou colocar "mas" nessa frase: eu errei. Não foi o cansaço, não foi o dia, não foi nada que você fez. Fui eu.</p>
         <p>Eu sei o quanto grito machuca você. Você merecia que eu fosse o lugar onde você descansa, e eu virei mais um lugar de barulho. Uma vez eu te disse que ninguém deveria ter que se acostumar com o que faz mal. Eu não quero ser uma dessas coisas na sua vida.</p>
-        <p>E eu preciso que você leia isso com calma: a culpa não é sua. Você não é "o problema", não é teimosa demais e não precisa melhorar pra merecer ser tratada com carinho. Toda vez que a gente brigava, você acabava me pedindo desculpa pelo que eu fiz. Isso acaba aqui. Você não me deve desculpa nenhuma.</p>
+        <p>E eu preciso que você leia isso com calma: a culpa não é sua. Você não é "o problema" e não precisa melhorar pra merecer ser tratada com carinho. Você não me deve desculpa nenhuma.</p>
         <p>Eu também não vou fazer o que eu sempre faço, de dizer que não te mereço e esperar você me consolar. Esse peso não é seu pra carregar.</p>
         <p>Eu já te disse que te amo como Cristo amou a Igreja. E Cristo amou se entregando, não cobrando. É desse jeito que eu quero aprender a te amar.</p>
-        <p>Então, o que muda a partir de agora:</p>
-        <ul>
-          <li>Hoje mesmo eu comecei a fazer acompanhamento com um psicólogo, pra aprender a lidar com isso de verdade, e não só prometer.</li>
-          <li>Quando eu sentir a raiva subindo, eu vou parar e dizer "preciso de uns minutos", em vez de descontar em você.</li>
-          <li>Se eu sentir falta de alguma coisa, eu vou pedir com calma, como um pedido, e não como uma cobrança. Carinho cobrado não é carinho.</li>
-          <li>Eu confio em você. Você não precisa me provar nada.</li>
-          <li>E se eu levantar a voz de novo, você pode dizer "para". E eu vou parar.</li>
-        </ul>
-        <p>Eu não estou te pedindo pra me perdoar agora. Você não precisa me responder hoje, nem amanhã. Leva o tempo que precisar. Eu só quero que você saiba que eu vi o que eu fiz, que eu sinto muito, e que eu vou te mostrar isso com atitude, um dia de cada vez.</p>
+        <p>Eu sei que você pode estar cansada, e você tem todo o direito de estar. Mas eu preciso te pedir uma coisa, do fundo do meu coração: não termina comigo. Eu não quero te perder, amor. Você é a pessoa com quem eu quero passar o resto da minha vida, e eu quero ter a chance de te mostrar, com atitude, um dia de cada vez, que eu posso ser o namorado que você merece.</p>
+        <p>Você não precisa me responder hoje. Leva o tempo que precisar. Eu vou estar aqui.</p>
         <p>Você merece ser amada com calma. E eu quero aprender a te amar assim.</p>
-        <p>Me desculpa, Thay.</p>
+        <p>Me desculpa, amor.</p>
         <p class="sign">Te amo.<br />Nicollas</p>
       </div>
     </div>
@@ -687,8 +711,8 @@
         f: "Portaria de baixo, 23 de fevereiro. Você subiu tremendo e sorrindo." },
       { q: "Qual é a nossa música oficial?", o: ["Dandelions", "Timber", "Yellow", "Just the Way You Are"], a: 1,
         f: "Timber! E o passinho que a gente ensaiou... e esqueceu." },
-      { q: "Qual foi a primeira coisa que eu consertei pra você?", o: ["Seu fone", "Seu carregador", "Seu terço", "Sua bicicleta"], a: 1,
-        f: "Soldei e ainda perguntei se carregava pelo menos 1%." },
+      { q: "O que eu soldei pra você, antes de tudo começar?", o: ["Seu fone", "O carregador solar do seu projeto da escola", "Seu terço", "Sua luminária"], a: 1,
+        f: "Soldei e ainda perguntei se carregava pelo menos 1% em algum celular." },
       { q: "Quantas vezes a gente discutiu quem ama mais?", o: ["12", "47", "136", "1.000"], a: 2,
         f: "136 vezes. E até hoje ninguém ganhou." },
       { q: "Quem disse mais \"te amo\" na nossa conversa?", o: ["Você", "Eu", "Deu empate"], a: 0,
@@ -698,7 +722,11 @@
       { q: "Qual é a sua santa favorita?", o: ["Santa Clara", "Santa Rita", "Santa Teresinha", "Santa Luzia"], a: 2,
         f: "A da chuva de rosas. 🌹" },
       { q: "Você gosta de pintar. E eu gosto de...", o: ["Pintar também", "Desenhar", "Cantar", "Dançar"], a: 1,
-        f: "Você pinta, eu desenho. Juntos a gente faz o quadro inteiro." },
+        f: "Você pinta, eu desenho. Eu até já desenhei você." },
+      { q: "Qual é a sua música favorita de todas?", o: ["Timber", "Yellow", "Just the Way You Are", "Die With a Smile"], a: 2,
+        f: "Just the Way You Are, do Bruno Mars. E é exatamente o que eu penso de você." },
+      { q: "Quais são as suas flores favoritas, nessa ordem?", o: ["Girassóis, margaridas e rosas", "Rosas, tulipas e lírios", "Lírios, rosas e tulipas", "Tulipas, orquídeas e rosas"], a: 1,
+        f: "Rosas, tulipas e lírios. Nessa ordem. 🌹🌷" },
       { q: "O que você construiu no Minecraft na madrugada de Ano Novo?", o: ["Uma casa", "Um castelo", "Uma igreja", "Uma fazenda"], a: 2,
         f: "\"Linda e 100% funcional.\" A sua construção favorita." },
       { q: "Quantas vezes você me disse que estava com saudade?", o: ["100", "365", "727", "2.000"], a: 1,
@@ -744,7 +772,7 @@
       qProgress.textContent = "Fim!";
       qText.textContent = "Você acertou " + qScore + " de " + QUIZ.length + ".";
       qOpts.innerHTML = "";
-      qFeedback.textContent = qScore >= 8 ? "Você lembra de tudo. Eu também. 💗" : "Tudo bem. Eu lembro por nós dois. 💗";
+      qFeedback.textContent = qScore >= 9 ? "Você lembra de tudo. Eu também. 💗" : "Tudo bem. Eu lembro por nós dois. 💗";
       qNext.textContent = "Jogar de novo";
     });
     renderQuiz();
@@ -755,8 +783,8 @@
       { t: "Dormi todo torto no sofá, mas dormi feliz", s: "ELE", f: "A primeira manhã depois do nosso dia." },
       { t: "é claro que EU amo mais", s: "ELA", f: "Rodada 1 de 136." },
       { t: "sério, 700 reais na floricultura não dá né", s: "ELA", f: "Regra estabelecida no primeiro dia." },
-      { t: "eu ficaria morrendo de medo se tivesse gato", s: "ELE", f: "Hoje eu chamo suas gatas de minhas gatinhas." },
-      { t: "a gente foi comprar pão e chegamos com um gato em casa", s: "ELA", f: "A melhor história de gato do mundo." },
+      { t: "eu ficaria morrendo de medo se tivesse gato", s: "ELE", f: "Hoje eu chamo suas gatas de minhas gatinhas toda vez que você manda foto delas." },
+      { t: "a gente foi comprar pão e chegamos com um gato em casa", s: "ELA", f: "A história de você com a sua família. A melhor história de gato do mundo." },
       { t: "Vc é a cliente mais fiel do mc", s: "ELE", f: "E eu continuo achando isso." },
       { t: "TOCOU TIMBER, EU LEMBREI DE VC NA HORA", s: "ELA", f: "E assim nasceu a nossa música." },
       { t: "Agora eu posso dizer: bom dia, meu bem", s: "ELE", f: "24 de fevereiro, 5h52." },
@@ -807,7 +835,7 @@
 
     // ---------- Memória ----------
     const PAIRS = ["🐱", "🌹", "🍣", "🍟", "🎨", "📿", "🎵", "🔌"];
-    const NAMES = { "🐱": "suas gatas", "🌹": "Santa Teresinha", "🍣": "sushi", "🍟": "batata do Mc", "🎨": "pintura", "📿": "nosso terço", "🎵": "Timber", "🔌": "o carregador" };
+    const NAMES = { "🐱": "suas gatas", "🌹": "Santa Teresinha", "🍣": "sushi", "🍟": "batata do Mc", "🎨": "pintura", "📿": "nosso terço", "🎵": "Timber", "🔌": "o carregador solar" };
     const memEl = document.getElementById("memory");
     const memFeedback = document.getElementById("mem-feedback");
     let first = null, lock = false, found = 0, tries = 0;
@@ -945,6 +973,98 @@
     }
     startBtn.addEventListener("click", startCatch);
     drawIdle("toque em Começar");
+
+    // ---------- Buquê ----------
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const stemsG = document.getElementById("stems");
+    const headsG = document.getElementById("heads");
+    const addBtn = document.getElementById("add-flower");
+    const flowerMsg = document.getElementById("flower-msg");
+    const flowerCount = document.getElementById("flower-count");
+    const SLOTS = [[150,112],[112,126],[188,126],[150,70],[78,150],[222,150],[112,82],[188,82],[132,168],[168,168],[64,104],[236,104]];
+    const TYPES = [
+      { name: "Rosa", btn: "Colocar uma rosa 🌹" },
+      { name: "Tulipa", btn: "Colocar uma tulipa 🌷" },
+      { name: "Lírio", btn: "Colocar um lírio 🤍" }
+    ];
+    const NOTES = [
+      "Dois dias depois do nosso dia, eu te dei uma rosa. Você disse que amou.",
+      "Porque o seu abraço é o melhor lugar do mundo.",
+      "Porque você sempre percebe quando eu tô diferente.",
+      "Quando aquela primeira rosa murchou, eu te disse que o meu amor por você nunca ia morrer. Continua valendo.",
+      "Porque fazer você rir é um prêmio pra mim.",
+      "Porque você é a melhor coroinha do altar.",
+      "Pelas flores de julho, que você cuidou com conservante e tudo.",
+      "Porque você me dá bom dia todos os dias.",
+      "Porque você é delicada como Santa Teresinha e forte como São José.",
+      "Pelas rosas de Santa Teresinha, no fim de setembro. Ela só me usou pra te entregar.",
+      "Porque com você qualquer momento simples vira lembrança.",
+      "Porque você é o amor da minha vida."
+    ];
+    const HEADS = {
+      Rosa: '<circle r="19" fill="#c9304f"/><circle r="14" fill="#dc4562"/>' +
+            '<path d="M-8 1 a8 8 0 1 1 16 0 a5.5 5.5 0 1 1 -11 0 a3 3 0 1 1 6 0" fill="none" stroke="#9e1f38" stroke-width="2" stroke-linecap="round"/>',
+      Tulipa: '<path d="M-15 -8 C-17 10 -8 19 0 19 C8 19 17 10 15 -8 L9 0 L4 -15 L0 -2 L-4 -15 L-9 0 Z" fill="#f07ba0" stroke="#d65582" stroke-width="1.5" stroke-linejoin="round"/>' +
+              '<path d="M0 -2 L0 15" stroke="#e05a86" stroke-width="1.2"/>',
+      Lírio: [0, 60, 120, 180, 240, 300].map(a =>
+               '<g transform="rotate(' + a + ')"><path d="M0 0 C7 -6 6 -18 0 -25 C-6 -18 -7 -6 0 0 Z" fill="#fff" stroke="#f0b3c7" stroke-width="1.3"/>' +
+               '<path d="M0 -4 L0 -17" stroke="#f5a3bd" stroke-width="1.2"/></g>').join("") +
+             '<circle r="3.5" fill="#f2c14e"/>' +
+             [20, 140, 260].map(a => '<g transform="rotate(' + a + ')"><path d="M0 0 L0 -9" stroke="#c98a2e" stroke-width="1"/><circle cy="-10" r="1.6" fill="#b5651d"/></g>').join("")
+    };
+    let flowers = 0;
+
+    function el(tag, attrs, html) {
+      const e = document.createElementNS(SVGNS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (html) e.innerHTML = html;
+      return e;
+    }
+
+    function addFlower() {
+      if (flowers >= SLOTS.length) { resetBouquet(); return; }
+      const [x, y] = SLOTS[flowers];
+      const type = TYPES[flowers % 3];
+      const bx = 150, by = 300;
+      const cx = (bx + x) / 2 + (x - bx) * 0.12, cy = (by + y) / 2;
+      const stem = el("path", { d: "M" + bx + " " + by + " Q" + cx + " " + cy + " " + x + " " + (y + 12), class: "stem" });
+      stemsG.appendChild(stem);
+      const len = stem.getTotalLength();
+      stem.style.strokeDasharray = len;
+      stem.style.setProperty("--len", len);
+      if (flowers % 2 === 0) {
+        const lx = bx + (x - bx) * 0.62, ly = by + (y - by) * 0.62;
+        const leaf = el("g", { transform: "translate(" + lx + " " + ly + ") rotate(" + (x < bx ? 35 : -35) + ")" });
+        leaf.appendChild(el("ellipse", { rx: 10, ry: 4.5, fill: "#6fae6f", class: "bloom", style: "animation-delay:0.3s" }));
+        stemsG.appendChild(leaf);
+      }
+      const head = el("g", { transform: "translate(" + x + " " + y + ")" });
+      const inner = el("g", { class: "bloom", style: "animation-delay:0.45s" }, HEADS[type.name]);
+      head.appendChild(inner);
+      headsG.appendChild(head);
+      flowerMsg.innerHTML = "<b>" + type.name + ":</b> " + NOTES[flowers];
+      flowers++;
+      flowerCount.textContent = flowers + " de " + SLOTS.length + " flores";
+      if (flowers >= SLOTS.length) {
+        setTimeout(() => {
+          flowerMsg.innerHTML = NOTES[SLOTS.length - 1] + "<br><b>Pronto: rosas, tulipas e lírios. Um buquê que não murcha, igual ao que eu sinto por você.</b>";
+          rain(24);
+        }, 1200);
+        addBtn.textContent = "Montar de novo";
+      } else {
+        addBtn.textContent = TYPES[flowers % 3].btn;
+      }
+    }
+
+    function resetBouquet() {
+      stemsG.innerHTML = "";
+      headsG.innerHTML = "";
+      flowers = 0;
+      flowerCount.textContent = "0 de " + SLOTS.length + " flores";
+      flowerMsg.textContent = "Toque no botão pra colocar a primeira flor.";
+      addBtn.textContent = TYPES[0].btn;
+    }
+    addBtn.addEventListener("click", addFlower);
 
     // ---------- Carta ----------
     const openBtn = document.getElementById("open-letter");
