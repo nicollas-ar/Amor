@@ -2,11 +2,960 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="refresh" content="0; url=presente/" />
-  <title>Pra você, Thabata</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbeef3" />
+  <title>Nosso cantinho 🌹</title>
+  <style>
+    :root {
+      --bg: #fbeef3;
+      --bg-2: #f7e1ea;
+      --card: #ffffff;
+      --text: #4a2b3a;
+      --muted: #8d6476;
+      --rose: #d6597a;
+      --rose-soft: #f6cfdc;
+      --gold: #c99a5b;
+      --ok: #5fae8c;
+      --bad: #d9707a;
+      --shadow: 0 10px 28px rgba(90, 40, 60, 0.12);
+      --serif: "Georgia", "Palatino Linotype", "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.locked { overflow: hidden; }
+
+    h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.2; }
+    h2 { font-size: clamp(1.6rem, 6.5vw, 2.1rem); color: var(--rose); margin-bottom: 6px; }
+    .lead { color: var(--muted); margin-bottom: 22px; font-size: 1rem; }
+
+    section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 20px;
+      text-align: center;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 22px 18px;
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn.ghost { background: transparent; color: var(--rose); border: 2px solid var(--rose-soft); }
+
+    /* ---------- Capa ---------- */
+    #cover {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at 50% 35%, #fff 0%, var(--bg) 55%, var(--bg-2) 100%);
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #cover.gone { opacity: 0; visibility: hidden; }
+    #cover .seal {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 3.2rem;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    #cover h1 { font-size: clamp(2.2rem, 10vw, 3.2rem); color: var(--rose); }
+    #cover p { color: var(--muted); font-style: italic; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+    /* ---------- Pétalas ---------- */
+    .petal {
+      position: fixed;
+      top: -40px;
+      z-index: -1;
+      pointer-events: none;
+      font-size: 22px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translate(var(--drift), 110vh) rotate(var(--spin)); opacity: 0.85; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .hero h1 { font-size: clamp(2.4rem, 11vw, 3.6rem); color: var(--rose); }
+    .hero .sub { color: var(--muted); font-style: italic; margin-top: 8px; font-family: var(--serif); font-size: 1.1rem; }
+    .hero .photo {
+      width: 100%; max-width: 380px;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      margin: 26px 0 22px;
+      border: 6px solid #fff;
+    }
+    .counter { font-family: var(--serif); }
+    .counter .big { font-size: clamp(3rem, 16vw, 4.4rem); color: var(--rose); font-weight: 700; line-height: 1; }
+    .counter .small { color: var(--muted); }
+    .scroll-hint { margin-top: 26px; color: var(--muted); font-size: 0.9rem; animation: bob 1.8s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+    /* ---------- Números ---------- */
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat { background: var(--card); border-radius: 20px; padding: 18px 12px; box-shadow: var(--shadow); }
+    .stat .n { font-family: var(--serif); font-size: clamp(1.6rem, 7vw, 2.1rem); color: var(--rose); font-weight: 700; line-height: 1.1; }
+    .stat .l { font-weight: 600; margin-top: 4px; }
+    .stat .d { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    .stat.wide { grid-column: 1 / -1; }
+
+    /* ---------- Linha do tempo ---------- */
+    .timeline { position: relative; text-align: left; margin-top: 8px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 15px; top: 6px; bottom: 6px;
+      width: 3px; background: var(--rose-soft); border-radius: 3px;
+    }
+    .moment { position: relative; padding: 0 0 22px 46px; }
+    .moment::before {
+      content: attr(data-icon);
+      position: absolute; left: 0; top: 0;
+      width: 33px; height: 33px; border-radius: 50%;
+      background: #fff; box-shadow: var(--shadow);
+      display: grid; place-items: center; font-size: 16px;
+    }
+    .moment .when { color: var(--rose); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .moment h3 { font-size: 1.15rem; margin: 2px 0 4px; }
+    .moment p { color: var(--text); font-size: 0.98rem; }
+    .moment.big .card { border: 2px solid var(--rose-soft); }
+    .moment .card { padding: 14px 16px; }
+
+    /* ---------- Piadas internas ---------- */
+    .jokes { display: grid; gap: 12px; text-align: left; }
+    .joke { background: var(--card); border-radius: 20px; padding: 16px 18px; box-shadow: var(--shadow); }
+    .joke q { font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: var(--rose); quotes: "“" "”"; display: block; }
+    .joke p { color: var(--muted); font-size: 0.93rem; margin-top: 4px; }
+
+    /* ---------- Coisas que ela ama ---------- */
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .chip { background: var(--card); border-radius: 999px; padding: 10px 16px; box-shadow: 0 4px 12px rgba(90,40,60,0.08); font-size: 0.97rem; }
+
+    /* ---------- Música ---------- */
+    .song { display: flex; align-items: center; gap: 14px; text-align: left; margin-bottom: 12px; }
+    .song .disc {
+      flex: 0 0 64px; height: 64px; border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 9px, var(--rose) 10px 13px, #3b2430 14px);
+      animation: spin 4s linear infinite;
+    }
+    .song.paused .disc { animation-play-state: paused; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .song h3 { font-size: 1.15rem; }
+    .song p { color: var(--muted); font-size: 0.92rem; }
+    .song a { color: var(--rose); font-weight: 600; text-decoration: none; }
+
+    /* ---------- Jogos ---------- */
+    .tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab {
+      font: inherit; font-size: 0.92rem; font-weight: 600;
+      border: 2px solid var(--rose-soft); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 8px 14px; cursor: pointer;
+    }
+    .tab.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .game { display: none; }
+    .game.active { display: block; }
+    .progress { color: var(--muted); font-size: 0.85rem; margin-bottom: 8px; }
+    .question { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 14px; }
+    .opts { display: grid; gap: 10px; }
+    .opts button {
+      font: inherit; text-align: left;
+      background: var(--bg); color: var(--text);
+      border: 2px solid var(--rose-soft); border-radius: 14px;
+      padding: 12px 14px; cursor: pointer;
+    }
+    .opts button.right { border-color: var(--ok); background: #e7f5ee; }
+    .opts button.wrong { border-color: var(--bad); background: #fbecee; }
+    .feedback { min-height: 1.6em; margin: 12px 0 4px; color: var(--muted); font-style: italic; }
+    .quote-box {
+      font-family: var(--serif); font-size: 1.25rem; font-style: italic;
+      background: var(--bg); border-radius: 18px; padding: 22px 16px; margin-bottom: 14px;
+    }
+    .who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .who button { font: inherit; font-weight: 700; padding: 14px; border-radius: 16px; border: 2px solid var(--rose-soft); background: #fff; cursor: pointer; color: var(--text); }
+    .who button.right { border-color: var(--ok); background: #e7f5ee; }
+    .who button.wrong { border-color: var(--bad); background: #fbecee; }
+
+    .memory { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .mem {
+      aspect-ratio: 1; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, var(--rose-soft), #fbdde7);
+      font-size: clamp(1.5rem, 7vw, 2rem); cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .mem.open { background: #fff; transform: scale(1.03); }
+    .mem.done { background: #e7f5ee; }
+
+    #catch { width: 100%; max-width: 420px; aspect-ratio: 7 / 6; background: var(--bg); border-radius: 18px; touch-action: none; display: block; margin: 10px auto 0; }
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 0.88rem; color: var(--muted); }
+
+    .result { font-family: var(--serif); font-size: 1.15rem; color: var(--rose); margin-top: 10px; }
+
+    /* ---------- Galeria ---------- */
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .gallery figure { margin: 0; background: #fff; border-radius: 18px; padding: 8px 8px 10px; box-shadow: var(--shadow); }
+    .gallery figure:nth-child(odd) { transform: rotate(-1.5deg); }
+    .gallery figure:nth-child(even) { transform: rotate(1.5deg); }
+    .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; }
+    .gallery figcaption { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+
+    /* ---------- Carta final ---------- */
+    .last { padding-bottom: 90px; }
+    .envelope {
+      width: 140px; height: 100px; margin: 10px auto 22px;
+      background: #fff; border-radius: 10px; box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .envelope::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60px;
+      background: var(--rose-soft);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .envelope::after {
+      content: "🌹"; position: absolute; left: 50%; top: 40px; transform: translateX(-50%); font-size: 26px;
+    }
+    #letter { display: none; text-align: left; margin-top: 8px; }
+    #letter.show { display: block; animation: rise 1s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    #letter .card { padding: 30px 22px; }
+    #letter p { font-family: var(--serif); font-size: 1.07rem; margin-bottom: 16px; line-height: 1.75; }
+    #letter ul { margin: 0 0 18px 0; padding-left: 0; list-style: none; }
+    #letter li { font-family: var(--serif); font-size: 1.04rem; line-height: 1.65; margin-bottom: 10px; padding-left: 26px; position: relative; }
+    #letter li::before { content: "🌹"; position: absolute; left: 0; top: 0; font-size: 0.9rem; }
+    #letter .sign { text-align: right; color: var(--rose); font-style: italic; margin-top: 22px; }
+
+    footer { text-align: center; color: var(--muted); font-style: italic; font-family: var(--serif); padding: 0 20px 48px; }
+  </style>
 </head>
-<body>
-  <p>Abrindo a página… <a href="presente/">clique aqui se não abrir</a>.</p>
+<body class="locked">
+
+  <!-- Capa -->
+  <div id="cover" role="button" tabindex="0" aria-label="Abrir">
+    <div class="seal">🌹</div>
+    <h1>Pra Thay</h1>
+    <p>toque pra abrir</p>
+  </div>
+
+  <!-- Início -->
+  <section class="hero">
+    <h1>Nosso cantinho</h1>
+    <p class="sub">tudo o que é nosso, num lugar só</p>
+    <img class="photo" src="fotos/bolo.jpg" alt="Nós dois no seu aniversário de 15 anos, com o bolo cor-de-rosa" />
+    <div class="counter">
+      <div class="small">juntos há</div>
+      <div class="big" id="days">—</div>
+      <div class="small" id="days-sub">dias</div>
+    </div>
+    <p class="scroll-hint">role pra baixo ↓</p>
+  </section>
+
+  <!-- Números -->
+  <section>
+    <h2>A gente em números</h2>
+    <p class="lead">Eu contei a nossa conversa inteira. Literalmente.</p>
+    <div class="stats">
+      <div class="stat wide">
+        <div class="n" data-count="64905">0</div>
+        <div class="l">mensagens</div>
+        <div class="d">desde agosto de 2025, quando era só "Nicollas" e "Tabata"</div>
+      </div>
+      <div class="stat">
+        <div class="n" data-count="2226">0</div>
+        <div class="l">"te amo"</div>
+        <div class="d">você 1.233, eu 993</div>
+      </div>
+      <div class="stat">
+        <div class="n" data-count="136">0</div>
+        <div class="l">"eu amo mais"</div>
+        <div class="d">e até hoje ninguém ganhou</div>
+      </div>
+      <div class="stat">
+        <div class="n" data-count="727">0</div>
+        <div class="l">"saudade"</div>
+        <div class="d">você disse 365: uma pra cada dia do ano</div>
+      </div>
+      <div class="stat">
+        <div class="n" data-count="263">0</div>
+        <div class="l">"tô descendo"</div>
+        <div class="d">portaria de baixo ou de cima?</div>
+      </div>
+      <div class="stat">
+        <div class="n" data-count="158">0</div>
+        <div class="l">"dorme com Deus"</div>
+        <div class="d">e Nossa Senhora, sempre</div>
+      </div>
+      <div class="stat">
+        <div class="n" data-count="3896">0</div>
+        <div class="l">"kkkk"</div>
+        <div class="d">você riu mais (2.139)</div>
+      </div>
+      <div class="stat wide">
+        <div class="n">22h</div>
+        <div class="l">o nosso horário</div>
+        <div class="d">é a hora em que a gente mais conversa. Logo depois vem 23h, e depois 13h, quando você chega da escola.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Linha do tempo -->
+  <section>
+    <h2>A nossa história</h2>
+    <p class="lead">Do carregador quebrado até aqui.</p>
+    <div class="timeline">
+      <div class="moment" data-icon="🔌">
+        <div class="card">
+          <div class="when">1º de outubro de 2025</div>
+          <h3>O carregador</h3>
+          <p>Você me entregou um carregador pra eu soldar. Eu devolvi perguntando se tinha carregado pelo menos 1%. Mal sabia eu que ia passar o resto do ano ouvindo "meu celular tá 2%".</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="✉️">
+        <div class="card">
+          <div class="when">20 de dezembro de 2025</div>
+          <h3>A primeira cartinha</h3>
+          <p>Te dei uma carta com desenhos, inclusive um de você. Você disse que ia guardar com todo o seu coração.</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="⛪">
+        <div class="card">
+          <div class="when">Madrugada de Ano Novo</div>
+          <h3>A igreja no Minecraft</h3>
+          <p>"VC PRE-CI-SA VER A IGREJA Q EU FIZ." Linda e 100% funcional. Sua construção favorita.</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="🎵">
+        <div class="card">
+          <div class="when">8 de fevereiro de 2026</div>
+          <h3>Timber</h3>
+          <p>Tocou numa festa e você lembrou de mim na hora. Virou a nossa música oficial, com o passinho que a gente ensaiou... e esqueceu.</p>
+        </div>
+      </div>
+      <div class="moment big" data-icon="💗">
+        <div class="card">
+          <div class="when">23 de fevereiro de 2026</div>
+          <h3>O dia</h3>
+          <p>Portaria de baixo. Você subiu pra casa com o coração acelerado, tremendo e sorrindo. Me contou que aquilo estava guardado dentro de você havia semanas, e que nunca ia me dar um "não".</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="☀️">
+        <div class="card">
+          <div class="when">24 de fevereiro de 2026, 5h52</div>
+          <h3>"Agora eu posso dizer"</h3>
+          <p>Eu dormi torto no sofá, mas dormi feliz. E acordei podendo finalmente te mandar: "bom dia, meu bem".</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="📿">
+        <div class="card">
+          <div class="when">27 de fevereiro de 2026</div>
+          <h3>Nosso primeiro terço juntos</h3>
+          <p>O primeiro de muitos. Com você, até rezar ficou diferente.</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="💌">
+        <div class="card">
+          <div class="when">6 de abril de 2026</div>
+          <h3>A sua carta</h3>
+          <p>Eu fui dormir feliz por causa dela. Na mesma noite você me mandou a sua lista de músicas, tão grande que eu precisei anotar duas vezes.</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="🎂">
+        <div class="card">
+          <div class="when">7 de junho de 2026, 0h00</div>
+          <h3>Seus 15 anos</h3>
+          <p>Eu esperei dar meia-noite exata pra ser o primeiro a te desejar feliz aniversário. E pedi a Santa Teresinha uma chuva de rosas sobre você.</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="🌹">
+        <div class="card">
+          <div class="when">12 de junho de 2026</div>
+          <h3>Nosso primeiro Dia dos Namorados</h3>
+          <p>A homenagem mais linda que eu já recebi na vida. Foi você que fez.</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="✨">
+        <div class="card">
+          <div class="when">1º de novembro de 2026</div>
+          <h3>A sua investidura</h3>
+          <p>Eu tirei as fotos (e o padre Alysson saiu de olho fechado em todas). Eu fiquei muito orgulhoso de você.</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="🎄">
+        <div class="card">
+          <div class="when">Natal de 2026</div>
+          <h3>Servindo juntos</h3>
+          <p>A gente caiu até com funções juntas na escala. Nosso primeiro Natal lado a lado no altar.</p>
+        </div>
+      </div>
+      <div class="moment" data-icon="🎡">
+        <div class="card">
+          <div class="when">Em breve</div>
+          <h3>A roda-gigante do Villa-Lobos</h3>
+          <p>A "descoberta do ano" que você me mandou. Fica de graça até o dia 20.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Piadas internas -->
+  <section>
+    <h2>Coisas que só a gente entende</h2>
+    <p class="lead">Se alguém ler isso, não vai entender nada. E tudo bem.</p>
+    <div class="jokes">
+      <div class="joke"><q>Eu amo mais.</q><p>"Não, EU amo mais." 136 rodadas e nenhum vencedor.</p></div>
+      <div class="joke"><q>Tô descendooo</q><p>A frase mais importante do nosso prédio.</p></div>
+      <div class="joke"><q>2%</q><p>A bateria oficial do seu celular. E fui eu que consertei o seu carregador.</p></div>
+      <div class="joke"><q>Vc tá diferente, q eu sei</q><p>Não dá pra esconder nada de você. Nunca deu.</p></div>
+      <div class="joke"><q>A gente foi comprar pão e chegou com um gato em casa</q><p>E eu, que tinha medo de gato, hoje chamo as suas gatas de "minhas gatinhas".</p></div>
+      <div class="joke"><q>Gatos e sua elasticidade</q><p>Análise científica feita por mim, à meia-noite.</p></div>
+      <div class="joke"><q>Oxi</q><p>Você disse "oxi" 264 vezes. Eu, só 21. Estou aprendendo.</p></div>
+      <div class="joke"><q>700 reais na floricultura não dá</q><p>Regra número 1 do namoro, estabelecida no primeiro dia.</p></div>
+    </div>
+  </section>
+
+  <!-- Coisas que ela ama -->
+  <section>
+    <h2>Coisas que eu sei que você ama</h2>
+    <p class="lead">Eu presto atenção, viu?</p>
+    <div class="chips">
+      <span class="chip">🐱 Suas gatas</span>
+      <span class="chip">🌹 Santa Teresinha</span>
+      <span class="chip">💙 Nossa Senhora de Fátima</span>
+      <span class="chip">⛪ Servir no altar</span>
+      <span class="chip">🍣 Sashimi, uramaki e gyoza</span>
+      <span class="chip">🍟 Batata do Mc</span>
+      <span class="chip">🧸 O brinquedo do Mc</span>
+      <span class="chip">🎨 Pintar</span>
+      <span class="chip">🎤 Bruno Mars</span>
+      <span class="chip">🎸 Arctic Monkeys</span>
+      <span class="chip">🍀 Anavitória</span>
+      <span class="chip">🎶 "Jardim" e "Perfume", da Fraternidade</span>
+      <span class="chip">🥁 Shimanchu nu Takara</span>
+      <span class="chip">🇬🇧 Aula de inglês</span>
+      <span class="chip">🎮 Roblox e Minecraft</span>
+      <span class="chip">🎀 Hello Kitty</span>
+    </div>
+  </section>
+
+  <!-- Música -->
+  <section>
+    <h2>A nossa trilha</h2>
+    <p class="lead">Você pinta, eu desenho. A gente se completa até nas músicas.</p>
+    <div class="card">
+      <div class="song" id="song1">
+        <div class="disc"></div>
+        <div>
+          <h3>Timber</h3>
+          <p>A nossa música oficial. Desde 8 de fevereiro.</p>
+          <a href="https://www.youtube.com/results?search_query=Timber+Pitbull+Kesha" target="_blank" rel="noopener">ouvir ▶</a>
+        </div>
+      </div>
+      <div class="song" id="song2">
+        <div class="disc"></div>
+        <div>
+          <h3>Dandelions</h3>
+          <p>A minha favorita. Você já sabia antes de eu falar.</p>
+          <a href="https://www.youtube.com/results?search_query=Dandelions+Ruth+B" target="_blank" rel="noopener">ouvir ▶</a>
+        </div>
+      </div>
+      <div class="song" id="song3">
+        <div class="disc"></div>
+        <div>
+          <h3>Just the Way You Are</h3>
+          <p>A primeira da sua lista. E é exatamente o que eu penso de você.</p>
+          <a href="https://www.youtube.com/results?search_query=Just+the+Way+You+Are+Bruno+Mars" target="_blank" rel="noopener">ouvir ▶</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jogos -->
+  <section id="jogos">
+    <h2>Joguinhos</h2>
+    <p class="lead">Pra ver o quanto você lembra da gente.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-game="quiz">Quiz</button>
+      <button class="tab" data-game="who">Quem disse?</button>
+      <button class="tab" data-game="memory">Memória</button>
+      <button class="tab" data-game="catch">Pega a batata</button>
+    </div>
+
+    <div class="card">
+      <!-- Quiz -->
+      <div class="game active" id="game-quiz">
+        <div class="progress" id="quiz-progress"></div>
+        <div class="question" id="quiz-q"></div>
+        <div class="opts" id="quiz-opts"></div>
+        <p class="feedback" id="quiz-feedback"></p>
+        <button class="btn" id="quiz-next" hidden>Próxima</button>
+      </div>
+
+      <!-- Quem disse? -->
+      <div class="game" id="game-who">
+        <div class="progress" id="who-progress"></div>
+        <div class="quote-box" id="who-quote"></div>
+        <div class="who">
+          <button data-ans="ELA">Eu (Thay)</button>
+          <button data-ans="ELE">Ele (Nicollas)</button>
+        </div>
+        <p class="feedback" id="who-feedback"></p>
+        <button class="btn" id="who-next" hidden>Próxima</button>
+      </div>
+
+      <!-- Memória -->
+      <div class="game" id="game-memory">
+        <p class="progress">Ache os pares das nossas coisas.</p>
+        <div class="memory" id="memory"></div>
+        <p class="feedback" id="mem-feedback"></p>
+        <button class="btn ghost" id="mem-reset">Embaralhar de novo</button>
+      </div>
+
+      <!-- Pega a batata -->
+      <div class="game" id="game-catch">
+        <div class="legend">
+          <span>🍟 +1</span><span>🍣 +2</span><span>🌹 +3</span><span>🪫 −2 (celular com 2%)</span>
+        </div>
+        <canvas id="catch" width="420" height="360"></canvas>
+        <p class="feedback" id="catch-score">Arraste o dedo pra mover a cestinha. Chegue a 20 pontos.</p>
+        <button class="btn" id="catch-start">Começar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section>
+    <h2>A gente</h2>
+    <p class="lead">Minhas fotos favoritas.</p>
+    <div class="gallery">
+      <figure><img src="fotos/bolo.jpg" alt="No seu aniversário de 15 anos" loading="lazy" /><figcaption>Seus 15 anos</figcaption></figure>
+      <figure><img src="fotos/espelho.jpg" alt="Selfie no espelho" loading="lazy" /><figcaption>No espelho</figcaption></figure>
+      <figure><img src="fotos/selfie.jpg" alt="Nós dois sorrindo" loading="lazy" /><figcaption>Sorrindo à toa</figcaption></figure>
+      <figure><img src="fotos/voluntarios.jpg" alt="Nós dois de colete laranja" loading="lazy" /><figcaption>De colete laranja</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Carta final -->
+  <section class="last" id="final">
+    <h2>Tem mais uma coisa</h2>
+    <p class="lead">Essa parte eu escrevi com calma. Abre quando quiser.</p>
+    <div class="envelope" aria-hidden="true"></div>
+    <button class="btn" id="open-letter">Abrir a carta</button>
+
+    <div id="letter">
+      <div class="card">
+        <p>Thay,</p>
+        <p>Eu montei esse cantinho pra lembrar de tudo o que a gente já viveu. Mas ele também é pra te pedir desculpa. De verdade.</p>
+        <p>Hoje eu te fiz chorar muito. E não foi a primeira vez.</p>
+        <p>Eu te cobrei de um jeito exagerado e injusto. Gritei, briguei e transformei coisa pequena em briga grande. Cobrei carinho e atenção como se fossem uma dívida, duvidei se você gosta de mim, me comparei e joguei esse peso em cima de você. Nada disso é amor. E eu vi você ficar mal por minha causa.</p>
+        <p>Não vou colocar "mas" nessa frase: eu errei. Não foi o cansaço, não foi o dia, não foi nada que você fez. Fui eu.</p>
+        <p>Eu sei o quanto grito machuca você. Você merecia que eu fosse o lugar onde você descansa, e eu virei mais um lugar de barulho. Uma vez eu te disse que ninguém deveria ter que se acostumar com o que faz mal. Eu não quero ser uma dessas coisas na sua vida.</p>
+        <p>E eu preciso que você leia isso com calma: a culpa não é sua. Você não é "o problema", não é teimosa demais e não precisa melhorar pra merecer ser tratada com carinho. Toda vez que a gente brigava, você acabava me pedindo desculpa pelo que eu fiz. Isso acaba aqui. Você não me deve desculpa nenhuma.</p>
+        <p>Eu também não vou fazer o que eu sempre faço, de dizer que não te mereço e esperar você me consolar. Esse peso não é seu pra carregar.</p>
+        <p>Eu já te disse que te amo como Cristo amou a Igreja. E Cristo amou se entregando, não cobrando. É desse jeito que eu quero aprender a te amar.</p>
+        <p>Então, o que muda a partir de agora:</p>
+        <ul>
+          <li>Hoje mesmo eu comecei a fazer acompanhamento com um psicólogo, pra aprender a lidar com isso de verdade, e não só prometer.</li>
+          <li>Quando eu sentir a raiva subindo, eu vou parar e dizer "preciso de uns minutos", em vez de descontar em você.</li>
+          <li>Se eu sentir falta de alguma coisa, eu vou pedir com calma, como um pedido, e não como uma cobrança. Carinho cobrado não é carinho.</li>
+          <li>Eu confio em você. Você não precisa me provar nada.</li>
+          <li>E se eu levantar a voz de novo, você pode dizer "para". E eu vou parar.</li>
+        </ul>
+        <p>Eu não estou te pedindo pra me perdoar agora. Você não precisa me responder hoje, nem amanhã. Leva o tempo que precisar. Eu só quero que você saiba que eu vi o que eu fiz, que eu sinto muito, e que eu vou te mostrar isso com atitude, um dia de cada vez.</p>
+        <p>Você merece ser amada com calma. E eu quero aprender a te amar assim.</p>
+        <p>Me desculpa, Thay.</p>
+        <p class="sign">Te amo.<br />Nicollas</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>feito à mão, com carinho, pra você 🌹</footer>
+
+  <script>
+  (() => {
+    // ---------- Pétalas ----------
+    const PETALS = ["🌹", "🌸", "💗", "🌷"];
+    function rain(amount) {
+      for (let i = 0; i < amount; i++) {
+        const p = document.createElement("span");
+        p.className = "petal";
+        p.textContent = PETALS[Math.floor(Math.random() * PETALS.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = 14 + Math.random() * 16 + "px";
+        p.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+        p.style.setProperty("--spin", (Math.random() * 720 - 360) + "deg");
+        p.style.animationDuration = 4 + Math.random() * 4 + "s";
+        p.style.animationDelay = Math.random() * 2.5 + "s";
+        document.body.appendChild(p);
+        p.addEventListener("animationend", () => p.remove());
+      }
+    }
+
+    // ---------- Capa ----------
+    const cover = document.getElementById("cover");
+    function openCover() {
+      if (cover.classList.contains("gone")) return;
+      cover.classList.add("gone");
+      document.body.classList.remove("locked");
+      rain(28);
+    }
+    cover.addEventListener("click", openCover);
+    cover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openCover(); });
+
+    // ---------- Dias juntos ----------
+    const START = new Date(2026, 1, 23); // 23 de fevereiro de 2026
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((today - START) / 86400000);
+    let months = (today.getFullYear() - START.getFullYear()) * 12 + (today.getMonth() - START.getMonth());
+    if (today.getDate() < START.getDate()) months--;
+    document.getElementById("days").textContent = days.toLocaleString("pt-BR");
+    document.getElementById("days-sub").textContent =
+      "dias" + (months > 0 ? " (mais de " + months + (months === 1 ? " mês" : " meses") + ")" : "") + ", desde 23 de fevereiro";
+
+    // ---------- Números animados ----------
+    const counters = document.querySelectorAll("[data-count]");
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count);
+        const t0 = performance.now();
+        const dur = 1400;
+        (function step(t) {
+          const k = Math.min(1, (t - t0) / dur);
+          const eased = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(target * eased).toLocaleString("pt-BR");
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+        countObs.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => countObs.observe(c));
+
+    // ---------- Abas dos jogos ----------
+    const tabs = document.querySelectorAll(".tab");
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.toggle("active", t === tab));
+      document.querySelectorAll(".game").forEach(g => g.classList.toggle("active", g.id === "game-" + tab.dataset.game));
+      if (tab.dataset.game !== "catch") stopCatch();
+    }));
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ---------- Quiz ----------
+    const QUIZ = [
+      { q: "Em que dia tudo começou?", o: ["14 de fevereiro", "23 de fevereiro", "12 de junho", "7 de junho"], a: 1,
+        f: "Portaria de baixo, 23 de fevereiro. Você subiu tremendo e sorrindo." },
+      { q: "Qual é a nossa música oficial?", o: ["Dandelions", "Timber", "Yellow", "Just the Way You Are"], a: 1,
+        f: "Timber! E o passinho que a gente ensaiou... e esqueceu." },
+      { q: "Qual foi a primeira coisa que eu consertei pra você?", o: ["Seu fone", "Seu carregador", "Seu terço", "Sua bicicleta"], a: 1,
+        f: "Soldei e ainda perguntei se carregava pelo menos 1%." },
+      { q: "Quantas vezes a gente discutiu quem ama mais?", o: ["12", "47", "136", "1.000"], a: 2,
+        f: "136 vezes. E até hoje ninguém ganhou." },
+      { q: "Quem disse mais \"te amo\" na nossa conversa?", o: ["Você", "Eu", "Deu empate"], a: 0,
+        f: "Você: 1.233 contra 993. Mas no \"amo mais\" eu ganho (76 a 60)." },
+      { q: "Qual é a sua comida favorita?", o: ["Lasanha", "Sashimi, uramaki e gyoza", "Pizza", "Strogonoff"], a: 1,
+        f: "E batata do Mc, claro. Duas grandes, de preferência." },
+      { q: "Qual é a sua santa favorita?", o: ["Santa Clara", "Santa Rita", "Santa Teresinha", "Santa Luzia"], a: 2,
+        f: "A da chuva de rosas. 🌹" },
+      { q: "Você gosta de pintar. E eu gosto de...", o: ["Pintar também", "Desenhar", "Cantar", "Dançar"], a: 1,
+        f: "Você pinta, eu desenho. Juntos a gente faz o quadro inteiro." },
+      { q: "O que você construiu no Minecraft na madrugada de Ano Novo?", o: ["Uma casa", "Um castelo", "Uma igreja", "Uma fazenda"], a: 2,
+        f: "\"Linda e 100% funcional.\" A sua construção favorita." },
+      { q: "Quantas vezes você me disse que estava com saudade?", o: ["100", "365", "727", "2.000"], a: 1,
+        f: "365. Uma pra cada dia do ano. (No total, a gente disse 727.)" }
+    ];
+    const qProgress = document.getElementById("quiz-progress");
+    const qText = document.getElementById("quiz-q");
+    const qOpts = document.getElementById("quiz-opts");
+    const qFeedback = document.getElementById("quiz-feedback");
+    const qNext = document.getElementById("quiz-next");
+    let qi = 0, qScore = 0;
+
+    function renderQuiz() {
+      const item = QUIZ[qi];
+      qProgress.textContent = "Pergunta " + (qi + 1) + " de " + QUIZ.length;
+      qText.textContent = item.q;
+      qFeedback.textContent = "";
+      qNext.hidden = true;
+      qOpts.innerHTML = "";
+      item.o.forEach((text, idx) => {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.addEventListener("click", () => answerQuiz(idx, b));
+        qOpts.appendChild(b);
+      });
+    }
+
+    function answerQuiz(idx, btn) {
+      const item = QUIZ[qi];
+      [...qOpts.children].forEach(b => b.disabled = true);
+      qOpts.children[item.a].classList.add("right");
+      if (idx === item.a) qScore++; else btn.classList.add("wrong");
+      qFeedback.textContent = (idx === item.a ? "Isso! " : "Quase! ") + item.f;
+      qNext.textContent = qi < QUIZ.length - 1 ? "Próxima" : "Ver resultado";
+      qNext.hidden = false;
+    }
+
+    let qDone = false;
+    qNext.addEventListener("click", () => {
+      if (qDone) { qDone = false; qi = 0; qScore = 0; renderQuiz(); return; }
+      if (qi < QUIZ.length - 1) { qi++; renderQuiz(); return; }
+      qDone = true;
+      qProgress.textContent = "Fim!";
+      qText.textContent = "Você acertou " + qScore + " de " + QUIZ.length + ".";
+      qOpts.innerHTML = "";
+      qFeedback.textContent = qScore >= 8 ? "Você lembra de tudo. Eu também. 💗" : "Tudo bem. Eu lembro por nós dois. 💗";
+      qNext.textContent = "Jogar de novo";
+    });
+    renderQuiz();
+
+    // ---------- Quem disse? ----------
+    const WHO = shuffle([
+      { t: "eu nunca ia te dar um \"não\"", s: "ELA", f: "23 de fevereiro, o dia." },
+      { t: "Dormi todo torto no sofá, mas dormi feliz", s: "ELE", f: "A primeira manhã depois do nosso dia." },
+      { t: "é claro que EU amo mais", s: "ELA", f: "Rodada 1 de 136." },
+      { t: "sério, 700 reais na floricultura não dá né", s: "ELA", f: "Regra estabelecida no primeiro dia." },
+      { t: "eu ficaria morrendo de medo se tivesse gato", s: "ELE", f: "Hoje eu chamo suas gatas de minhas gatinhas." },
+      { t: "a gente foi comprar pão e chegamos com um gato em casa", s: "ELA", f: "A melhor história de gato do mundo." },
+      { t: "Vc é a cliente mais fiel do mc", s: "ELE", f: "E eu continuo achando isso." },
+      { t: "TOCOU TIMBER, EU LEMBREI DE VC NA HORA", s: "ELA", f: "E assim nasceu a nossa música." },
+      { t: "Agora eu posso dizer: bom dia, meu bem", s: "ELE", f: "24 de fevereiro, 5h52." },
+      { t: "Antes de vc acordar, quero q vc saiba q tem alguém pensando em vc", s: "ELE", f: "Todo dia. Até hoje." },
+      { t: "VC PRE-CI-SA VER A IGREJA Q EU FIZ", s: "ELA", f: "Madrugada de Ano Novo, no Minecraft." },
+      { t: "Gatos e sua elasticidade", s: "ELE", f: "Uma análise muito séria." }
+    ]);
+    const wProgress = document.getElementById("who-progress");
+    const wQuote = document.getElementById("who-quote");
+    const wFeedback = document.getElementById("who-feedback");
+    const wNext = document.getElementById("who-next");
+    const wButtons = document.querySelectorAll(".who button");
+    let wi = 0, wScore = 0, wAnswered = false;
+
+    function renderWho() {
+      const item = WHO[wi];
+      wAnswered = false;
+      wProgress.textContent = "Frase " + (wi + 1) + " de " + WHO.length;
+      wQuote.textContent = "“" + item.t + "”";
+      wFeedback.textContent = "";
+      wNext.hidden = true;
+      wButtons.forEach(b => { b.disabled = false; b.classList.remove("right", "wrong"); b.style.display = ""; });
+    }
+
+    wButtons.forEach(b => b.addEventListener("click", () => {
+      if (wAnswered) return;
+      wAnswered = true;
+      const item = WHO[wi];
+      wButtons.forEach(x => { x.disabled = true; if (x.dataset.ans === item.s) x.classList.add("right"); });
+      if (b.dataset.ans === item.s) { wScore++; wFeedback.textContent = "Acertou! " + item.f; }
+      else { b.classList.add("wrong"); wFeedback.textContent = "Errou! Quem disse foi " + (item.s === "ELA" ? "você" : "eu") + ". " + item.f; }
+      wNext.textContent = wi < WHO.length - 1 ? "Próxima" : "Ver resultado";
+      wNext.hidden = false;
+    }));
+
+    let wDone = false;
+    wNext.addEventListener("click", () => {
+      if (wDone) { wDone = false; wi = 0; wScore = 0; renderWho(); return; }
+      if (wi < WHO.length - 1) { wi++; renderWho(); return; }
+      wDone = true;
+      wProgress.textContent = "Fim!";
+      wQuote.textContent = "Você acertou " + wScore + " de " + WHO.length + ".";
+      wButtons.forEach(b => b.style.display = "none");
+      wFeedback.textContent = "A gente fala tanto que às vezes nem lembra quem disse o quê. 💗";
+      wNext.textContent = "Jogar de novo";
+    });
+    renderWho();
+
+    // ---------- Memória ----------
+    const PAIRS = ["🐱", "🌹", "🍣", "🍟", "🎨", "📿", "🎵", "🔌"];
+    const NAMES = { "🐱": "suas gatas", "🌹": "Santa Teresinha", "🍣": "sushi", "🍟": "batata do Mc", "🎨": "pintura", "📿": "nosso terço", "🎵": "Timber", "🔌": "o carregador" };
+    const memEl = document.getElementById("memory");
+    const memFeedback = document.getElementById("mem-feedback");
+    let first = null, lock = false, found = 0, tries = 0;
+
+    function startMemory() {
+      memEl.innerHTML = "";
+      first = null; lock = false; found = 0; tries = 0;
+      memFeedback.textContent = "";
+      shuffle([...PAIRS, ...PAIRS]).forEach(symbol => {
+        const b = document.createElement("button");
+        b.className = "mem";
+        b.dataset.symbol = symbol;
+        b.textContent = "💗";
+        b.setAttribute("aria-label", "carta virada");
+        b.addEventListener("click", () => flip(b));
+        memEl.appendChild(b);
+      });
+    }
+
+    function flip(card) {
+      if (lock || card.classList.contains("open") || card.classList.contains("done")) return;
+      card.textContent = card.dataset.symbol;
+      card.classList.add("open");
+      if (!first) { first = card; return; }
+      tries++;
+      const a = first, b = card;
+      first = null;
+      if (a.dataset.symbol === b.dataset.symbol) {
+        a.classList.replace("open", "done");
+        b.classList.replace("open", "done");
+        found++;
+        memFeedback.textContent = "Achou: " + NAMES[a.dataset.symbol] + "!";
+        if (found === PAIRS.length) memFeedback.textContent = "Todos os pares em " + tries + " tentativas! 💗";
+      } else {
+        lock = true;
+        setTimeout(() => {
+          [a, b].forEach(c => { c.classList.remove("open"); c.textContent = "💗"; });
+          lock = false;
+        }, 750);
+      }
+    }
+    document.getElementById("mem-reset").addEventListener("click", startMemory);
+    startMemory();
+
+    // ---------- Pega a batata ----------
+    const canvas = document.getElementById("catch");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    const scoreEl = document.getElementById("catch-score");
+    const startBtn = document.getElementById("catch-start");
+    const GOAL = 20;
+    const KINDS = [
+      { e: "🍟", v: 1, w: 50 },
+      { e: "🍣", v: 2, w: 25 },
+      { e: "🌹", v: 3, w: 8 },
+      { e: "🪫", v: -2, w: 17 }
+    ];
+    const totalW = KINDS.reduce((s, k) => s + k.w, 0);
+    let basketX = W / 2, items = [], pts = 0, frame = 0, running = false, raf = 0;
+
+    function pickKind() {
+      let r = Math.random() * totalW;
+      for (const k of KINDS) { if ((r -= k.w) < 0) return k; }
+      return KINDS[0];
+    }
+
+    function moveTo(clientX) {
+      const rect = canvas.getBoundingClientRect();
+      basketX = Math.min(W - 30, Math.max(30, ((clientX - rect.left) / rect.width) * W));
+    }
+    canvas.addEventListener("pointermove", e => moveTo(e.clientX));
+    canvas.addEventListener("pointerdown", e => moveTo(e.clientX));
+
+    function drawIdle(msg) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.textAlign = "center";
+      ctx.font = "40px serif";
+      ctx.fillText("🧺", W / 2, H / 2);
+      ctx.font = "16px system-ui, sans-serif";
+      ctx.fillStyle = "#8d6476";
+      ctx.fillText(msg, W / 2, H / 2 + 40);
+      ctx.fillStyle = "#000";
+    }
+
+    function tick() {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      frame++;
+      const speedUp = 1 + Math.min(pts, GOAL) / 25;
+      if (frame % Math.max(18, 38 - pts) === 0) {
+        const k = pickKind();
+        items.push({ x: 24 + Math.random() * (W - 48), y: -20, s: (1.8 + Math.random() * 1.6) * speedUp, k });
+      }
+      ctx.textAlign = "center";
+      ctx.font = "34px serif";
+      ctx.fillText("🧺", basketX, H - 14);
+      ctx.font = "28px serif";
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.s;
+        ctx.fillText(it.k.e, it.x, it.y);
+        if (Math.abs(it.x - basketX) < 34 && it.y > H - 50 && it.y < H - 4) {
+          pts = Math.max(0, pts + it.k.v);
+          items.splice(i, 1);
+          scoreEl.textContent = (it.k.v < 0 ? "Ih, celular com 2%! " : "") + "Pontos: " + pts + " / " + GOAL;
+          if (pts >= GOAL) { win(); return; }
+        } else if (it.y > H + 30) {
+          items.splice(i, 1);
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function startCatch() {
+      items = []; pts = 0; frame = 0; running = true;
+      scoreEl.textContent = "Pontos: 0 / " + GOAL;
+      startBtn.textContent = "Recomeçar";
+      cancelAnimationFrame(raf);
+      tick();
+    }
+    function stopCatch() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(raf);
+      drawIdle("toque em Começar");
+      startBtn.textContent = "Começar";
+    }
+    function win() {
+      running = false;
+      cancelAnimationFrame(raf);
+      drawIdle("Você ganhou! 🎉");
+      scoreEl.textContent = "Você ganhou uma batata grande do Mc, por minha conta. 🍟";
+      startBtn.textContent = "Jogar de novo";
+      rain(14);
+    }
+    startBtn.addEventListener("click", startCatch);
+    drawIdle("toque em Começar");
+
+    // ---------- Carta ----------
+    const openBtn = document.getElementById("open-letter");
+    openBtn.addEventListener("click", () => {
+      document.getElementById("letter").classList.add("show");
+      openBtn.hidden = true;
+      document.querySelector(".envelope").style.display = "none";
+      rain(36);
+      setTimeout(() => document.getElementById("letter").scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    });
+  })();
+  </script>
 </body>
 </html>

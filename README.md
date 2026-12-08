@@ -1,3 +1,5 @@
 # Amor
 
-Página de presente, com fotos, um cantinho para ela e mini games. Acesse em `presente/index.html` (ou pela raiz do site, que redireciona).
+Um cantinho feito à mão: a nossa história, as nossas coisas, uns joguinhos e uma carta no final.
+
+Tudo está no `index.html`, com as fotos na pasta `fotos/`. Não precisa de instalação: basta publicar com o GitHub Pages (branch `main`, pasta raiz).
