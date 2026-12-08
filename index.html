@@ -267,6 +267,39 @@
     #letter li::before { content: "🌹"; position: absolute; left: 0; top: 0; font-size: 0.9rem; }
     #letter .sign { text-align: right; color: var(--rose); font-style: italic; margin-top: 22px; }
 
+    /* ---------- Você me perdoa? ---------- */
+    #forgive { margin-top: 26px; text-align: center; }
+    #forgive h3 { font-size: 1.45rem; color: var(--rose); margin-bottom: 14px; }
+    .choices { display: grid; gap: 10px; }
+    .choices button {
+      font: inherit; font-weight: 600; font-size: 1.02rem;
+      background: #fff; color: var(--text);
+      border: 2px solid var(--rose-soft); border-radius: 16px;
+      padding: 14px; cursor: pointer;
+    }
+    .choices button.picked { background: var(--rose); color: #fff; border-color: var(--rose); }
+    #meter-box { display: none; margin-top: 22px; }
+    #meter-box.show { display: block; animation: rise 0.6s ease both; }
+    .meter-value { font-family: var(--serif); font-size: clamp(2.8rem, 14vw, 3.6rem); color: var(--rose); font-weight: 700; line-height: 1; }
+    .meter-label { color: var(--muted); margin: 6px 0 14px; min-height: 1.4em; }
+    #meter {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 14px; border-radius: 999px; outline: none;
+      background: linear-gradient(90deg, var(--rose) var(--fill, 50%), var(--rose-soft) var(--fill, 50%));
+    }
+    #meter::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #fff; border: 3px solid var(--rose); box-shadow: var(--shadow); cursor: pointer;
+    }
+    #meter::-moz-range-thumb {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #fff; border: 3px solid var(--rose); cursor: pointer;
+    }
+    .meter-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+    #send-wa { display: inline-block; margin-top: 22px; text-decoration: none; background: #25a35a; }
+    .wa-note { color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+
     footer { text-align: center; color: var(--muted); font-style: italic; font-family: var(--serif); padding: 0 20px 48px; }
   </style>
 </head>
@@ -642,6 +675,25 @@
         <p>Você merece ser amada com calma. E eu quero aprender a te amar assim.</p>
         <p>Me desculpa, amor.</p>
         <p class="sign">Te amo.<br />Nicollas</p>
+      </div>
+
+      <div id="forgive" class="card">
+        <h3>E aí, amor... você me perdoa?</h3>
+        <div class="choices">
+          <button data-choice="sim">Sim, eu te perdoo 💗</button>
+          <button data-choice="tempo">Preciso de um tempo</button>
+          <button data-choice="nao">Ainda não</button>
+        </div>
+
+        <div id="meter-box">
+          <p class="meter-label">E de 0 a 100, o quanto eu estou perdoado?</p>
+          <div class="meter-value"><span id="meter-num">50</span>%</div>
+          <p class="meter-label" id="meter-text"></p>
+          <input type="range" id="meter" min="0" max="100" step="1" value="50" aria-label="O quanto eu estou perdoado, de 0 a 100" />
+          <div class="meter-ends"><span>0</span><span>100</span></div>
+          <a class="btn" id="send-wa" href="#" target="_blank" rel="noopener">Me mandar no WhatsApp</a>
+          <p class="wa-note">Abre o WhatsApp com a mensagem pronta. Você pode mudar o texto antes de enviar.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1087,6 +1139,50 @@
       addBtn.textContent = TYPES[0].btn;
     }
     addBtn.addEventListener("click", addFlower);
+
+    // ---------- Você me perdoa? ----------
+    const WA_NUMBER = ["55", "11", "9673", "29940"].join("");
+    const choiceBtns = document.querySelectorAll(".choices button");
+    const meterBox = document.getElementById("meter-box");
+    const meter = document.getElementById("meter");
+    const meterNum = document.getElementById("meter-num");
+    const meterText = document.getElementById("meter-text");
+    const sendWa = document.getElementById("send-wa");
+    const START_VALUE = { sim: 100, tempo: 50, nao: 20 };
+    const OPENING = {
+      sim: "Amor, eu li a carta. Eu te perdoo. 💗",
+      tempo: "Amor, eu li a carta. Ainda preciso de um tempo pra pensar.",
+      nao: "Amor, eu li a carta. Ainda não te perdoei."
+    };
+    let choice = null;
+
+    function meterMood(v) {
+      if (v === 100) return "Totalmente perdoado 💗";
+      if (v >= 80) return "Quase lá 🥹";
+      if (v >= 50) return "Mais da metade 🙂";
+      if (v >= 20) return "Ainda falta bastante 🥺";
+      return "Tô devendo muito 💔";
+    }
+
+    function updateMeter() {
+      const v = Number(meter.value);
+      meterNum.textContent = v;
+      meterText.textContent = meterMood(v);
+      meter.style.setProperty("--fill", v + "%");
+      const msg = OPENING[choice] + " Hoje você está " + v + "% perdoado.";
+      sendWa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+    }
+
+    choiceBtns.forEach(b => b.addEventListener("click", () => {
+      choice = b.dataset.choice;
+      choiceBtns.forEach(x => x.classList.toggle("picked", x === b));
+      meter.value = START_VALUE[choice];
+      meterBox.classList.add("show");
+      updateMeter();
+      if (choice === "sim") rain(30);
+      setTimeout(() => meterBox.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+    }));
+    meter.addEventListener("input", updateMeter);
 
     // ---------- Carta ----------
     const openBtn = document.getElementById("open-letter");
